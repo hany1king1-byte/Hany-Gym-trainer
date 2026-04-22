@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>كابتن هاني | المدرب الذكي</title>
+    <!-- خطوط جوجل العربية -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* الإعدادات الأساسية */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+        body { background-color: #f4f7f6; color: #333; line-height: 1.6; }
+        
+        /* الهيدر */
+        header {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 32px; font-weight: 800; }
+        header p { font-size: 16px; opacity: 0.9; }
+
+        /* حاوية النموذج (الفورم) */
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        .form-title { text-align: center; color: #1e3c72; margin-bottom: 20px; font-size: 24px; }
+        
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: bold; margin-bottom: 8px; color: #555; }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px; border: 2px solid #ddd; border-radius: 8px;
+            font-size: 16px; outline: none; transition: border 0.3s;
+        }
+        .form-group input:focus, .form-group select:focus { border-color: #1e3c72; }
+        
+        /* زر الإنشاء */
+        .btn-submit {
+            width: 100%; padding: 15px; background: #e84118; color: white; border: none;
+            border-radius: 8px; font-size: 20px; font-weight: bold; cursor: pointer;
+            transition: background 0.3s;
+        }
+        .btn-submit:hover { background: #c23616; }
+
+        /* شاشة التحميل (الذكاء الاصطناعي) */
+        #loader {
+            display: none; text-align: center; margin-top: 30px;
+        }
+        .spinner {
+            width: 50px; height: 50px; border: 5px solid #ddd; border-top: 5px solid #e84118;
+            border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 15px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        #loader p { font-weight: bold; color: #1e3c72; font-size: 18px; }
+
+        /* شاشة النتائج */
+        #results {
+            display: none; margin-top: 40px; padding-top: 30px; border-top: 2px dashed #ddd;
+            animation: fadeIn 1s;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .result-box {
+            background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px;
+            border-right: 5px solid #1e3c72;
+        }
+        .result-box h3 { color: #1e3c72; margin-bottom: 15px; }
+        .result-box ul { margin-right: 20px; line-height: 1.8; }
+        
+        .macros {
+            display: flex; justify-content: space-around; text-align: center; margin-top: 15px;
+        }
+        .macro-item { background: white; padding: 10px 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .macro-item span { display: block; font-weight: bold; font-size: 20px; color: #e84118; }
+
+        /* الفوتر */
+        footer { text-align: center; padding: 20px; background: #1e3c72; color: white; margin-top: 40px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>كابتن هاني</h1>
+        <p>المدرب الذكي - صمم نظامك الغذائي والتدريبي مجاناً</p>
+    </header>
+
+    <div class="container">
+        <h2 class="form-title">أدخل بياناتك ليقوم اكابتن هاني بتصميم خطتك</h2>
+        
+        <form id="ai-form">
+            <div class="form-group">
+                <label>الجنس:</label>
+                <select id="gender" required>
+                    <option value="male">ذكر</option>
+                    <option value="female">أنثى</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>العمر (بالسنوات):</label>
+                <input type="number" id="age" placeholder="مثال: 25" required min="10" max="100">
+            </div>
+            <div class="form-group">
+                <label>الوزن (بالكيلوجرام):</label>
+                <input type="number" id="weight" placeholder="مثال: 75" required min="30" max="250">
+            </div>
+            <div class="form-group">
+                <label>الطول (بالسنتيمتر):</label>
+                <input type="number" id="height" placeholder="مثال: 175" required min="100" max="250">
+            </div>
+            <div class="form-group">
+                <label>هدفك الرئيسي:</label>
+                <select id="goal" required>
+                    <option value="lose">تخسيس وحرق دهون</option>
+                    <option value="gain">ضخامة عضلية وزيادة وزن</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn-submit">أنشئ خطتي الذكية الآن 🚀</button>
+        </form>
+
+        <!-- شاشة التحميل -->
+        <div id="loader">
+            <div class="spinner"></div>
+            <p>جارٍ تحليل بياناتك وبناء النظام عبر الذكاء الاصطناعي...</p>
+        </div>
+
+        <!-- شاشة النتائج -->
+        <div id="results">
+            <div class="result-box">
+                <h3>🔥 السعرات الحرارية والماكروز</h3>
+                <p id="calorie-text">تحتاج يومياً إلى:</p>
+                <div class="macros">
+                    <div class="macro-item">بروتين<br><span id="protein">0g</span></div>
+                    <div class="macro-item">كاربوهيدرات<br><span id="carbs">0g</span></div>
+                    <div class="macro-item">دهون صحية<br><span id="fats">0g</span></div>
+                </div>
+            </div>
+
+            <div class="result-box">
+                <h3>🍽️ النظام الغذائي المقترح</h3>
+                <ul id="diet-plan">
+                    <!-- سيتم ملؤه بواسطة الجافاسكربت -->
+                </ul>
+            </div>
+
+            <div class="result-box">
+                <h3>🏋️ جدول التمرين المخصص</h3>
+                <ul id="workout-plan">
+                    <!-- سيتم ملؤه بواسطة الجافاسكربت -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 | تطوير كابتن هاني للتدريب الذكي</p>
+    </footer>
+
+    <!-- الخوارزمية (الذكاء الاصطناعي المصغر) -->
+    <script>
+        document.getElementById('ai-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // إخفاء النتائج القديمة وإظهار التحميل
+            document.getElementById('results').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            // جلب البيانات
+            const gender = document.getElementById('gender').value;
+            const age = parseInt(document.getElementById('age').value);
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value);
+            const goal = document.getElementById('goal').value;
+
+            // حساب معدل الأيض الأساسي (BMR) بمعادلة Mifflin-St Jeor
+            let bmr = 0;
+            if (gender === 'male') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+            }
+
+            // حساب احتياج السعرات اليومي (مع افتراض نشاط متوسط)
+            let tdee = bmr * 1.55;
+            let targetCalories = 0;
+
+            // تحديد الهدف
+            if (goal === 'lose') {
+                targetCalories = tdee - 500; // عجز 500 سعرة للتخسيس
+            } else {
+                targetCalories = tdee + 500; // فائض 500 سعرة للضخامة
+            }
+
+            // حساب الماكروز (جرامات)
+            const protein = weight * 2.2; // 2.2 جرام لكل كيلو من الوزن
+            const fats = weight * 0.8; // 0.8 جرام دهون لكل كيلو
+            // الباقي كاربوهيدرات: (السعرات - سعرات البروتين والدهون) / 4
+            const carbs = (targetCalories - (protein * 4) - (fats * 9)) / 4;
+
+            // إعداد النصوص بناءً على الهدف
+            let dietHTML = "";
+            let workoutHTML = "";
+
+            if (goal === 'lose') {
+                dietHTML = `
+                    <li><strong>الفطور:</strong> 3 بيضات مسلوقة + نصف رغيف خبز أسمر + طبق سلطة خضراء.</li>
+                    <li><strong>سناك:</strong> ثمرة تفاح أو كوب شاي أخضر بدون سكر.</li>
+                    <li><strong>الغداء:</strong> 150 جم صدر دجاج مشوي + 5 ملاعق أرز + خضار سوتيه.</li>
+                    <li><strong>العشاء:</strong> علبة زبادي يوناني أو قريش + خيار.</li>
+                    <li><em>نصيحة الذكاء الاصطناعي:</em> اشرب 3-4 لتر ماء يومياً وابتعد عن السكر تماماً.</li>
+                `;
+                workoutHTML = `
+                    <li><strong>اليوم الأول:</strong> تمارين مقاومة (جزء علوي) + 20 دقيقة كارديو (مشي سريع).</li>
+                    <li><strong>اليوم الثاني:</strong> تمارين مقاومة (جزء سفلي) + 20 دقيقة كارديو.</li>
+                    <li><strong>اليوم الثالث:</strong> راحة نشطة (مشي خفيف أو يوجا).</li>
+                    <li><strong>اليوم الرابع:</strong> تمارين شاملة (Full Body) + 30 دقيقة كارديو HIIT.</li>
+                    <li><em>نصيحة:</em> الكارديو بعد تمرين الحديد يعطي أفضل نتيجة لحرق الدهون.</li>
+                `;
+            } else {
+                dietHTML = `
+                    <li><strong>الفطور:</strong> 4 بيضات + 100 جم شوفان مع حليب كامل الدسم وملعقة زبدة فول سوداني.</li>
+                    <li><strong>سناك:</strong> 2 ثمرة موز + حفنة مكسرات (لوز أو جوز).</li>
+                    <li><strong>الغداء:</strong> 200 جم لحم أو دجاج + 250 جم أرز أو مكرونة + سلطة.</li>
+                    <li><strong>بعد التمرين:</strong> سكوب بروتين (إن وجد) أو وجبة سريعة الامتصاص مثل التمر.</li>
+                    <li><strong>العشاء:</strong> 150 جم جبن قريش + 3 ملاعق زيت زيتون + خبز أسمر.</li>
+                `;
+                workoutHTML = `
+                    <li><strong>اليوم الأول:</strong> صدر (Chest) + تريسبس (Triceps) - أوزان ثقيلة وتكرار 8-10.</li>
+                    <li><strong>اليوم الثاني:</strong> ظهر (Back) + بايسبس (Biceps) - تركيز على الأداء الحركي.</li>
+                    <li><strong>اليوم الثالث:</strong> راحة وتناول طعام جيد للتعافي.</li>
+                    <li><strong>اليوم الرابع:</strong> أرجل (Legs) + سمانة.</li>
+                    <li><strong>اليوم الخامس:</strong> أكتاف (Shoulders) + بطن.</li>
+                    <li><em>نصيحة:</em> التركيز على الزيادة التدريجية في الأوزان هو مفتاح الضخامة.</li>
+                `;
+            }
+
+            // محاكاة وقت تفكير الذكاء الاصطناعي (تأخير ثانيتين)
+            setTimeout(() => {
+                // تعبئة البيانات في الشاشة
+                document.getElementById('calorie-text').innerHTML = `لبلوغ هدفك، تحتاج إلى <strong>${Math.round(targetCalories)}</strong> سعرة حرارية يومياً.`;
+                document.getElementById('protein').innerText = `${Math.round(protein)}g`;
+                document.getElementById('carbs').innerText = `${Math.round(carbs)}g`;
+                document.getElementById('fats').innerText = `${Math.round(fats)}g`;
+                
+                document.getElementById('diet-plan').innerHTML = dietHTML;
+                document.getElementById('workout-plan').innerHTML = workoutHTML;
+
+                // إخفاء التحميل وإظهار النتيجة
+                document.getElementById('loader').style.display = 'none';
+                document.getElementById('results').style.display = 'block';
+                
+                // النزول بالشاشة للنتائج بسلاسة
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+                
+            }, 2000); // 2000 ملي ثانية = ثانيتين
+        });
+    </script>
+</body>
+</html>
